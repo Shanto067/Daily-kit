@@ -1,0 +1,299 @@
+```html
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyKit (ডেইলিকিট) — AI স্মার্ট টুলস ও প্রতিদিনের সব প্রয়োজনীয় ইউটিলিটি</title>
+    <meta name="description" content="DailyKit (ডেইলিকিট) - ফ্রি AI লেখক ও অনুবাদক, ছবি থেকে লেখা বের করা (OCR), ইমেজ কম্প্রেসর, QR কোড জেনারেটর, দৈনন্দিন খরচ ও বিল ভাগ, জমির মাপ, বয়স ক্যালকুলেটর এবং পাসওয়ার্ড জেনারেটর।">
+    <meta name="keywords" content="DailyKit, ডেইলিকিট, Bangla AI Tools, Image Compressor, QR Code Generator, Land Converter Bangladesh, Age Calculator, Password Generator">
+    <meta name="author" content="DailyKit">
+    <meta property="og:title" content="DailyKit (ডেইলিকিট) — অল-ইন-ওয়ান AI ও ডেইলি ইউটিলিটি">
+    <meta property="og:description" content="এক জায়গায় AI ও প্রতিদিনের সব দরকারি স্মার্ট টুলস — ১০০% ফ্রি এবং দ্রুত!">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QRious Library for Instant Client-Side HD QR Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Gradient Mesh Floating Blobs */
+        @keyframes blobFloat1 {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(40px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.94); }
+        }
+        @keyframes blobFloat2 {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(-45px, 35px) scale(1.07); }
+            66% { transform: translate(35px, -25px) scale(0.92); }
+        }
+        @keyframes blobFloat3 {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(25px, -35px) scale(1.06); }
+        }
+        .animate-blob-1 { animation: blobFloat1 15s infinite ease-in-out; }
+        .animate-blob-2 { animation: blobFloat2 19s infinite ease-in-out; }
+        .animate-blob-3 { animation: blobFloat3 17s infinite ease-in-out; }
+
+        /* Smooth Tab Panel Entrance */
+        .tab-panel {
+            animation: panelSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes panelSlideIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Glassmorphism Card & Hover Lift */
+        .glass-card {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px -12px rgba(79, 70, 229, 0.14);
+        }
+        .dark .glass-card:hover {
+            box-shadow: 0 18px 36px -12px rgba(99, 102, 241, 0.22);
+        }
+
+        /* Tactile Spring Button Micro-interaction */
+        .btn-spring {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-spring:hover:not(:disabled) { transform: translateY(-1.5px); }
+        .btn-spring:active:not(:disabled) { transform: scale(0.96); }
+
+        /* AI Loading Shimmer */
+        @keyframes shimmerMove {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .ai-shimmer {
+            background: linear-gradient(90deg, rgba(99,102,241,0.08) 25%, rgba(168,85,247,0.22) 50%, rgba(99,102,241,0.08) 75%);
+            background-size: 200% 100%;
+            animation: shimmerMove 1.5s infinite linear;
+        }
+
+        /* Soft Pulse Glow */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+        }
+        .ai-glow { animation: softPulse 2.8s infinite; }
+
+        /* Modal Entrance */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.93) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate { animation: modalPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        input[type="range"] { accent-color: #4f46e5; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col relative selection:bg-indigo-500 selection:text-white">
+
+    <!-- Animated Ambient Gradient Background Mesh -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 -left-20 w-80 sm:w-[500px] h-80 sm:h-[500px] rounded-full bg-indigo-400/20 dark:bg-indigo-600/15 blur-3xl animate-blob-1"></div>
+        <div class="absolute top-1/3 -right-24 w-72 sm:w-[440px] h-72 sm:h-[440px] rounded-full bg-fuchsia-400/15 dark:bg-purple-600/15 blur-3xl animate-blob-2"></div>
+        <div class="absolute -bottom-24 left-1/3 w-80 sm:w-[460px] h-80 sm:h-[460px] rounded-full bg-emerald-400/15 dark:bg-teal-600/10 blur-3xl animate-blob-3"></div>
+    </div>
+
+    <!-- Toast Notification Container (No native alert used) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- API Key Settings Modal (For Live Hosting on Netlify/GitHub Pages) -->
+    <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="modal-animate w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Gemini API Key সেটিংস</h3>
+                </div>
+                <button onclick="closeApiModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <p>
+                    আপনি যখন এই ওয়েবসাইটটি ডাউনলোড করে <strong>Netlify</strong> বা <strong>GitHub Pages</strong>-এ লাইভ হোস্ট করবেন, তখন AI টুলসগুলো চালু রাখতে আপনার নিজের ফ্রি Gemini API Key এখানে বসাতে পারেন।
+                </p>
+                <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/60 text-xs text-indigo-800 dark:text-indigo-200">
+                    <strong>কিভাবে পাবেন?</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-bold">Google AI Studio</a> থেকে সম্পূর্ণ ফ্রিতে একটি API Key তৈরি করে নিচে পেস্ট করুন। এটি শুধুমাত্র আপনার ব্রাউজারে সেভ থাকবে।
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">আপনার Gemini API Key (ঐচ্ছিক)</label>
+                    <input id="custom-api-key-input" type="password" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-end gap-2">
+                <button onclick="removeCustomApiKey()" class="btn-spring px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer">
+                    মুছে ফেলুন
+                </button>
+                <button onclick="saveCustomApiKey()" class="btn-spring px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm cursor-pointer">
+                    সেভ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="switchTab('ai')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-none flex items-center gap-1.5">
+                        DailyKit <span class="text-indigo-600 dark:text-indigo-400 text-base font-semibold">ডেইলিকিট</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">AI + প্রতিদিনের সব স্মার্ট টুলস</p>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- API Key Settings Button for Live Deployment -->
+                <button onclick="openApiModal()" id="header-api-btn" class="btn-spring inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 ai-glow cursor-pointer" title="AI API Key সেটিংস">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                    <span id="api-status-label">API সেটিংস</span>
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" aria-label="থিম পরিবর্তন করুন" class="btn-spring p-2.5 rounded-xl bg-slate-100/90 hover:bg-slate-200 dark:bg-slate-800/90 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer" title="ডার্ক / লাইট মোড">
+                    <i id="theme-icon-moon" data-lucide="moon" class="w-5 h-5"></i>
+                    <i id="theme-icon-sun" data-lucide="sun" class="w-5 h-5 hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Hero Banner -->
+        <div class="glass-card mb-6 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/85 dark:bg-slate-900/85 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">
+                    <span class="w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
+                    অল-ইন-ওয়ান বাংলা ও ইংরেজি স্মার্ট ইউটিলিটি প্ল্যাটফর্ম
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                    এক জায়গায় AI ও প্রতিদিনের দরকারি ৮+ টুলস — কোনো লগইন ছাড়াই!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                    AI লেখক ও অনুবাদক, ছবি থেকে লেখা বের করা (OCR), ইমেজ কম্প্রেস, QR কোড, খরচ ও বিল ভাগ, জমির মাপ, বয়স ও পাসওয়ার্ড জেনারেটর।
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2 text-xs shrink-0">
+                <span class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-200/60 dark:border-indigo-800/60 font-bold text-indigo-700 dark:text-indigo-300">✨ Gemini AI</span>
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/50 font-semibold text-emerald-700 dark:text-emerald-300">১০০% ফ্রি ও প্রাইভেট</span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs (6 Tabs) -->
+        <nav class="flex overflow-x-auto no-scrollbar gap-2 p-1.5 bg-white/80 dark:bg-slate-900/85 backdrop-blur-md rounded-2xl mb-6 border border-slate-200/80 dark:border-slate-800 shadow-sm" role="tablist">
+            <button onclick="switchTab('ai')" id="tab-btn-ai" class="tab-btn btn-spring flex-1 min-w-[145px] flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25">
+                <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+                <span>AI স্মার্ট টুলস</span>
+            </button>
+            <button onclick="switchTab('image')" id="tab-btn-image" class="tab-btn btn-spring flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <i data-lucide="image" class="w-4 h-4 shrink-0"></i>
+                <span>ইমেজ কম্প্রেসর</span>
+            </button>
+            <button onclick="switchTab('qr')" id="tab-btn-qr" class="tab-btn btn-spring flex-1 min-w-[130px] flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
+                <span>QR জেনারেটর</span>
+            </button>
+            <button onclick="switchTab('expense')" id="tab-btn-expense" class="tab-btn btn-spring flex-1 min-w-[135px] flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                <span>খরচ ও বিল ভাগ</span>
+            </button>
+            <button onclick="switchTab('utility')" id="tab-btn-utility" class="tab-btn btn-spring flex-1 min-w-[140px] flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <i data-lucide="ruler" class="w-4 h-4 shrink-0"></i>
+                <span>জমি ও টেক্সট</span>
+            </button>
+            <button onclick="switchTab('extra')" id="tab-btn-extra" class="tab-btn btn-spring flex-1 min-w-[145px] flex items-center justify-center gap-2 py-2.5 px-3.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                <span>বয়স ও পাসওয়ার্ড</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: GEMINI AI SMART TOOLS SUITE                        -->
+        <!-- ========================================================= -->
+        <section id="panel-ai" class="tab-panel">
+            <!-- Sub-tool Pills -->
+            <div class="flex flex-wrap gap-2.5 mb-5">
+                <button onclick="switchAiSubTool('writer')" id="ai-sub-btn-writer" class="ai-sub-btn btn-spring flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm cursor-pointer">
+                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                    AI লেখক ও অনুবাদক
+                </button>
+                <button onclick="switchAiSubTool('qa')" id="ai-sub-btn-qa" class="ai-sub-btn btn-spring flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/85 dark:bg-slate-900/85 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                    AI আইডিয়া ও প্রশ্নোত্তর
+                </button>
+                <button onclick="switchAiSubTool('vision')" id="ai-sub-btn-vision" class="ai-sub-btn btn-spring flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/85 dark:bg-slate-900/85 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 cursor-pointer">
+                    <i data-lucide="scan-eye" class="w-4 h-4 text-fuchsia-500"></i>
+                    AI ছবি বিশ্লেষণ ও OCR
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Input Card -->
+                <div class="lg:col-span-6 glass-card bg-white/90 dark:bg-slate-900/90 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                    
+                    <!-- Sub-tool A: AI Writer & Translator -->
+                    <div id="ai-sub-writer" class="space-y-4">
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="w-5 h-5 text-indigo-600"></i>
+                            AI স্মার্ট লেখক, সারসংক্ষেপ ও অনুবাদক
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">কাজের ধরন (Task)</label>
+                                <select id="ai-writer-task" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="write_email">✉️ প্রফেশনাল ইমেইল / আবেদনপত্র</option>
+                                    <option value="social_caption">📱 সোশ্যাল মিডিয়া ক্যাপশন ও হ্যাশট্যাগ</option>
+                                    <
